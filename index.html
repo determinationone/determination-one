@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DETERMINATION.ONE</title>
+
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .header {
+    padding: 24px 40px 18px;
+    text-align: center;
+  }
+
+  .nav-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 46px;
+    margin-bottom: 18px;
+  }
+
+  .nav-items a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .logo {
+    display: block;
+    width: 310px;
+    max-width: 70vw;
+    margin: 0 auto;
+  }
+
+  .carousel {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: black;
+  }
+
+  .active {
+    opacity: 1;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    cursor: pointer;
+    padding: 10px;
+    color: white;
+    user-select: none;
+  }
+
+  .left { left: 20px; }
+  .right { right: 20px; }
+
+  .content {
+    padding: 44px 40px 70px;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .content p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    opacity: 0.84;
+  }
+
+  @media (max-width: 700px) {
+    .header {
+      padding: 22px 20px 14px;
+    }
+
+    .nav-items {
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .nav-items a {
+      font-size: 12px;
+      letter-spacing: 1.7px;
+    }
+
+    .logo {
+      width: 260px;
+      max-width: 82vw;
+    }
+
+    .carousel {
+      height: 58vh;
+    }
+
+    .content {
+      padding: 34px 24px 56px;
+      text-align: left;
+    }
+
+    .content p {
+      font-size: 16px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <nav class="nav-items">
+    <a href="#">HOME</a>
+    <a href="#">CONTACT</a>
+    <a href="#">SUBMIT</a>
+  </nav>
+
+  <img src="white-letter-logo.png" class="logo" alt="DETERMINATION.ONE" />
+</header>
+
+<div class="carousel">
+
+  <div class="slide active"><img src="hero.png" alt=""></div>
+  <div class="slide"><img src="tennis.png" alt=""></div>
+  <div class="slide"><img src="basketball.png" alt=""></div>
+  <div class="slide"><img src="baseball-slide.png" alt=""></div>
+  <div class="slide"><img src="volleyball.png" alt=""></div>
+  <div class="slide"><img src="centerfield.png" alt=""></div>
+  <div class="slide"><img src="football.png" alt=""></div>
+  <div class="slide"><img src="hero.png" alt=""></div>
+
+  <div class="arrow left" onclick="prevSlide()">‹</div>
+  <div class="arrow right" onclick="nextSlide()">›</div>
+
+</div>
+
+<section class="content">
+  <p>
+    DETERMINATION.ONE is the operating environment for structured evaluation, built to produce clear, consistent, and defensible determinations across language, meaning, and context.
+  </p>
+</section>
+
+<script>
+let index = 0;
+let slides = document.querySelectorAll(".slide");
+let total = slides.length;
+let timer = setInterval(nextSlide, 4000);
+
+function showSlide(i) {
+  slides.forEach(s => s.classList.remove("active"));
+  slides[i].classList.add("active");
+}
+
+function nextSlide() {
+  if (index < total - 1) {
+    index++;
+    showSlide(index);
+  } else {
+    clearInterval(timer);
+  }
+}
+
+function prevSlide() {
+  if (index > 0) {
+    index--;
+    showSlide(index);
+  }
+}
+</script>
+
+</body>
+</html>
